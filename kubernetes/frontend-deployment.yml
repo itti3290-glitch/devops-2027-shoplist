@@ -1,6 +1,36 @@
 # frontend-deployment.yml - your turn (step 9c). Blank page
 # Hint: copy stats-deployment.yml here and delete what you don't need
-#
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: shoplist
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stats
+  template:
+    metadata:
+      labels:
+        app: stats                # exactly the same label as above
+    spec:
+      containers:
+        - name: frontend
+          image: shoplist-frontend:local
+          imagePullPolicy: Never
+          env:
+            - name: BACKEND_URL
+              value: http://frontend:5000       
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
 # Checklist:
 #   [ ] four levels: apiVersion, kind, metadata, spec
 #   [ ] app: frontend in two places, identical
