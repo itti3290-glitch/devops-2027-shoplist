@@ -6,3 +6,15 @@
 #   [ ] nodePort: 30080       (same indentation as port)
 #
 # Before apply: kubectl apply --dry-run=server -f kubernetes/frontend-service.yml
+apiVersion: apps/v1
+kind: Service
+metadata:
+  name:  frontend         
+  namespace: shoplist
+spec:
+  selector:
+    app:  frontend          
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
