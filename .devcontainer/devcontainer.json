@@ -1,0 +1,11 @@
+{
+  "name": "ShopList",
+  "forwardPorts": [30080],
+  "portsAttributes": {
+    "30080": {
+      "label": "ShopList Frontend",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}
