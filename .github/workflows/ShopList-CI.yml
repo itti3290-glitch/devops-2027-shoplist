@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -60,3 +61,5 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:${{ env.TAG }}
             ${{ env.IMAGE }}:latest
+      - name: Summary of built image
+        run: echo "pushed ghcrio/$OWNER/shoplist-${{ matrix.service }}:$TAG" >>" $GITHUB_STEP_SUMMARY"
