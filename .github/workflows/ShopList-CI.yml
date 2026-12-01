@@ -24,7 +24,7 @@ jobs:
     strategy:
       matrix:
         service: [backend, stats,frontend]
-      steps:
+    steps:
         - name: Get the code
           uses: actions/checkout@v6
 
